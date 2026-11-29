@@ -1,10 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <SfkNeedsGame>true</SfkNeedsGame>
+    <SfkNeedsLoader>true</SfkNeedsLoader>
     <TargetFramework>netstandard2.1</TargetFramework>
     <Version>0.1.5</Version>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <GameDir Condition="'$(GameDir)' == ''">D:\SteamLibrary\steamapps\common\Super Fantasy Kingdom</GameDir>
-    <ProfileDir Condition="'$(ProfileDir)' == ''">$(APPDATA)\Thunderstore Mod Manager\DataFolder\SuperFantasyKingdom\profiles\Daybook Dev</ProfileDir>
     <ManagedDir>$(GameDir)\Super Fantasy Kingdom_Data\Managed</ManagedDir>
   </PropertyGroup>
   <ItemGroup>

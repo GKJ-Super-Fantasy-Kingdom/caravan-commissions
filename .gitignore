@@ -3,3 +3,10 @@ bin/
 obj/
 dist/
 __pycache__/
+
+# Local development and generated files
+/.local/
+/.tmp/
+/.qa/
+.vs/
+*.user

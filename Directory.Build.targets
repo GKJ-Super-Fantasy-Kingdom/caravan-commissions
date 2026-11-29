@@ -1,0 +1,11 @@
+<Project>
+  <Target Name="SfkValidateBuildInputs" BeforeTargets="ResolveAssemblyReferences"
+          Condition="'$(DesignTimeBuild)' != 'true'">
+    <Error Condition="'$(SfkNeedsGame)' == 'true' And ('$(GameDir)' == '' Or !Exists('$(GameDir)/Super Fantasy Kingdom_Data/Managed/Assembly-CSharp.dll'))"
+           Text="Set GameDir to the Super Fantasy Kingdom installation or verified runtime containing Super Fantasy Kingdom_Data/Managed/Assembly-CSharp.dll." />
+    <Error Condition="'$(SfkNeedsLoader)' == 'true' And ('$(ProfileDir)' == '' Or !Exists('$(ProfileDir)/BepInEx/core/BepInEx.dll') Or !Exists('$(ProfileDir)/BepInEx/core/0Harmony.dll'))"
+           Text="Set ProfileDir to the BepInEx 5 profile root containing BepInEx/core/BepInEx.dll and 0Harmony.dll." />
+    <Error Condition="'$(SfkNeedsCecil)' == 'true' And ('$(ProfileDir)' == '' Or !Exists('$(ProfileDir)/BepInEx/core/Mono.Cecil.dll'))"
+           Text="Set ProfileDir to the BepInEx profile root containing BepInEx/core/Mono.Cecil.dll." />
+  </Target>
+</Project>

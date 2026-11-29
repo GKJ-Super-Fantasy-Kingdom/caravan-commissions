@@ -18,7 +18,7 @@ if version != project.findtext(".//Version") or manifest["name"] != "CaravanComm
 files = {
     "LICENSE": root / "LICENSE",
     "manifest.json": listing / "manifest.json",
-    "README.md": root / "README.md",
+    "README.md": root / "thunderstore/README.md",
     "CONTRIBUTING.md": root / "CONTRIBUTING.md",
     "docs/visitor-calendar.md": root / "docs" / "visitor-calendar.md",
     "CHANGELOG.md": root / "CHANGELOG.md",

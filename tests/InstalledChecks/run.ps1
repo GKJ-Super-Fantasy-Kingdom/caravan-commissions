@@ -1,12 +1,15 @@
 param(
-    [Parameter(Mandatory)] [string] $GameDir,
-    [Parameter(Mandatory)] [string] $CoreDir,
+    [string] $GameDir = $env:GameDir,
+    [string] $CoreDir,
     [string] $CheatDll,
     [string] $DailyDll,
     [string] $CopiedCheckpoint
 )
 # Use a fresh Windows PowerShell 5.1 process per mod combination.
 $ErrorActionPreference = 'Stop'
+if (!$GameDir) { throw 'Set GameDir or pass -GameDir to select the Super Fantasy Kingdom installation.' }
+if (!$CoreDir -and $env:ProfileDir) { $CoreDir = Join-Path $env:ProfileDir 'BepInEx/core' }
+if (!$CoreDir) { throw 'Set ProfileDir to the BepInEx profile root or pass -CoreDir.' }
 $managed = Join-Path $GameDir 'Super Fantasy Kingdom_Data\Managed'
 $plugin = (Resolve-Path "$PSScriptRoot\..\..\bin\Release\netstandard2.1\CaravanCommissions.dll").Path
 Add-Type -TypeDefinition @'
