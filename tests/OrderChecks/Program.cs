@@ -56,6 +56,9 @@ Check("every page contains three distinct actual items", pages.All(x => x.Length
 Check("short pools cannot hang", OfferIds.Draw(new[] { "A" }, _ => 0).SequenceEqual(new[] { "A" }));
 Check("empty pools never ask the RNG", OfferIds.Draw(Array.Empty<string>(), _ => throw new Exception()).Length == 0);
 Check("stuck modded RNG terminates", OfferIds.Draw(ids, _ => 0).Distinct().Count() == 3);
+Check("one-choice immediate offer draws once", OfferIds.Draw(ids, _ => 0, 1).SequenceEqual(ids.Take(1)));
+Check("two-choice immediate offer stays distinct", OfferIds.Draw(ids, _ => 0, 2).Distinct().Count() == 2);
+Check("prepaid pool pages still offer three choices", OfferIds.Pages(ids).All(page => page.Length == 3));
 var once = new OrderBook();
 once.BeginDay(16);
 Check("reentrant payment blocked", once.Place(16, 1, "Original", pages[0],

@@ -3,7 +3,7 @@
     <SfkNeedsGame>true</SfkNeedsGame>
     <SfkNeedsLoader>true</SfkNeedsLoader>
     <TargetFramework>netstandard2.1</TargetFramework>
-    <Version>0.1.5</Version>
+    <Version>0.1.6</Version>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <ManagedDir>$(GameDir)\Super Fantasy Kingdom_Data\Managed</ManagedDir>
   </PropertyGroup>

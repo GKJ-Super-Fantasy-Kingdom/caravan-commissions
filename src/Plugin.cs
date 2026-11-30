@@ -4,6 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using BepInEx;
 using BepInEx.Bootstrap;
+using BepInEx.Configuration;
 using BepInEx.Logging;
 using HarmonyLib;
 using SuperFantasyKingdom;
@@ -12,7 +13,7 @@ using UnityEngine;
 
 namespace CaravanCommissions
 {
-    [BepInPlugin("gkj.sfk.caravancommissions", "Caravan Commissions", "0.1.5")]
+    [BepInPlugin("gkj.sfk.caravancommissions", "Caravan Commissions", "0.1.6")]
     [BepInDependency("sfk.dailycaravan", BepInDependency.DependencyFlags.SoftDependency)]
     internal sealed class Plugin : BaseUnityPlugin
     {
@@ -169,6 +170,8 @@ namespace CaravanCommissions
         [HarmonyPatch(typeof(GuestCaravan), "Reroll")]
         private static class Inventory
         {
+            private static readonly ConfigDefinition DailyOfferSetting = new ConfigDefinition("Offers", "ChoicesPerOffer");
+
             private static readonly Func<Guest, int, int> RandomIndex = AccessTools.MethodDelegate<Func<Guest, int, int>>(
                 AccessTools.DeclaredMethod(typeof(Guest), "GetRandomValue"));
 
@@ -204,12 +207,18 @@ namespace CaravanCommissions
                 var usable = OfferIds.Weighted(raw, Pool.Identify);
                 // Query the patched getter once. Native Reroll(false) renders exactly
                 // this snapshot, including Daily Caravan's restored selection.
-                var chosen = doChangeInventory ? OfferIds.Draw(usable, n => RandomIndex(__instance, n)) : usable.Distinct();
+                var chosen = doChangeInventory
+                    ? OfferIds.Draw(usable, n => RandomIndex(__instance, n), ImmediateOfferLimit())
+                    : usable.Distinct();
                 ___m_Chosen.Clear();
                 ___m_Chosen.AddRange(chosen.Take(3));
                 doChangeInventory = false;
                 return true;
             }
+
+            private static int ImmediateOfferLimit() =>
+                Chainloader.PluginInfos.TryGetValue("sfk.dailycaravan", out var daily) && daily.Instance != null &&
+                daily.Instance.Config.TryGetEntry<int>(DailyOfferSetting, out var limit) ? limit.Value : 3;
         }
 
         internal static readonly ConditionalWeakTable<UICardItem, ResourceAmount[]> CardPrices =

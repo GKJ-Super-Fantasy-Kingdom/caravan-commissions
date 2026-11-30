@@ -1,3 +1,7 @@
+# 0.1.6
+
+- Honor Daily Caravan's configured choice count for immediate offers. Prepaid commission deliveries keep their own choices.
+
 # 0.1.5
 
 - Compare today's caravan stock with another kingdom's pool on two illustrated cards. Each kingdom has its own caravan art, crest and nameplate.

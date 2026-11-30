@@ -301,6 +301,8 @@ public static class CommissionProbe
 
     public static void Run(string plugin, string cheatDll, string dailyDll, string copiedCheckpoint)
     {
+        AccessTools.PropertySetter(typeof(BepInEx.Paths), "BepInExConfigPath")
+            .Invoke(null, new object[] { Path.Combine(Path.GetDirectoryName(plugin), "offline-probe-core.cfg") });
         var asm = Assembly.LoadFrom(plugin);
         Book = asm.GetType("CaravanCommissions.OrderBook", true);
         Offers = asm.GetType("CaravanCommissions.OfferIds", true);
@@ -351,7 +353,10 @@ public static class CommissionProbe
         if (daily != null)
         {
             var visitType = daily.GetType("DailyCaravan.Visit", true);
-            Check((bool)Call(visitType, null, "AddsVisit", day, 16, true, true, false), "daily eligible");
+            var addsVisit = visitType.GetMethod("AddsVisit", All);
+            var timing = addsVisit.GetParameters().Select(p => (object)Type.Missing).ToArray();
+            new object[] { day, 16, true, true, false }.CopyTo(timing, 0);
+            Check((bool)addsVisit.Invoke(null, timing), "daily eligible");
             var arrivalType = daily.GetType("DailyCaravan.Arrival", true);
             var arrival = Activator.CreateInstance(arrivalType, true);
             var visit = Activator.CreateInstance(visitType, true);

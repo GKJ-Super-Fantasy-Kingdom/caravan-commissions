@@ -25,10 +25,10 @@ namespace CaravanCommissions
 
         // Match the native successive draws for regular pools. Also terminate for
         // tiny pools and for a patched random source that repeats one index.
-        internal static string[] Draw(string[] available, Func<int, int> random)
+        internal static string[] Draw(string[] available, Func<int, int> random, int limit = 3)
         {
             var chosen = new List<string>();
-            int count = Math.Min(available.Distinct().Count(), 3);
+            int count = Math.Min(available.Distinct().Count(), Math.Max(1, Math.Min(3, limit)));
             for (int i = 0; i < 64 && chosen.Count < count; i++)
             {
                 int index = random(available.Length);
