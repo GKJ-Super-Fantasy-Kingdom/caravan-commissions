@@ -57,6 +57,8 @@ The bronze **Today’s Items** card returns you to the current stock. The silver
 
 ## Compatibility
 
+Runs on Super Fantasy Kingdom **0.8.071**.
+
 - Verified on Super Fantasy Kingdom **0.8.070** and the other [GKJ mods](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/).
 - With [Daily Caravan](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/DailyCaravan/), delivery follows the next actual item visit. Reopening today’s caravan preserves your decision.
 - [Visitor Calendar](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/VisitorCalendar/) can show **Commission Forecast**, **Commission Delivery**, or **Next Caravan** when the date is unknown. Collecting the delivery clears the entry.

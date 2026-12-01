@@ -29,6 +29,8 @@ Get the released mod from [Thunderstore](https://thunderstore.io/c/super-fantasy
 
 ## Compatibility
 
+This release was checked in the combined Human and Undead lineup on Super Fantasy Kingdom **0.8.071** (Steam build 27039786).
+
 - Verified on Super Fantasy Kingdom **0.8.070** and the other [GKJ mods](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/).
 - With [Daily Caravan](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/DailyCaravan/), delivery follows the next actual item visit. Reopening today’s caravan preserves your decision.
 - [Visitor Calendar](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/VisitorCalendar/) can show **Commission Forecast**, **Commission Delivery**, or **Next Caravan** when the date is unknown. Collecting the delivery clears the entry.

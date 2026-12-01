@@ -13,7 +13,7 @@ using UnityEngine;
 
 namespace CaravanCommissions
 {
-    [BepInPlugin("gkj.sfk.caravancommissions", "Caravan Commissions", "0.1.6")]
+    [BepInPlugin("gkj.sfk.caravancommissions", "Caravan Commissions", "0.1.7")]
     [BepInDependency("sfk.dailycaravan", BepInDependency.DependencyFlags.SoftDependency)]
     internal sealed class Plugin : BaseUnityPlugin
     {
@@ -58,6 +58,15 @@ namespace CaravanCommissions
 
         private void Awake()
         {
+            const string testedGameVersion = "0.8.071";
+            var runningGameVersion = UnityEngine.Application.version;
+            if (!System.Version.TryParse(runningGameVersion, out var gameVersion) ||
+                gameVersion > new System.Version(testedGameVersion))
+            {
+                Logger.LogWarning($"Super Fantasy Kingdom {runningGameVersion} is untested for this mod. " +
+                    $"Last tested on {testedGameVersion}. If you encounter an issue while playing with this mod, report it at https://github.com/GKJ-Super-Fantasy-Kingdom/caravan-commissions/issues");
+            }
+
             Log = Logger;
             if (Chainloader.PluginInfos.TryGetValue("sfk.dailycaravan", out var daily) && daily.Instance != null)
             {

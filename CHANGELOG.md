@@ -1,5 +1,10 @@
 # 0.1.6
 
+## 0.1.7 - 2026-12-01
+
+- Verify compatibility with Super Fantasy Kingdom 0.8.071.
+- Ask players to report an issue only if they encounter a problem while using the mod on an unverified build.
+
 - Honor Daily Caravan's configured choice count for immediate offers. Prepaid commission deliveries keep their own choices.
 
 # 0.1.5
